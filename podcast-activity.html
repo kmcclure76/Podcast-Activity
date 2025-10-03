@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Podcast Creation Challenge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            font-size: 1.4em;
+            color: #667eea;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .timer {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .phase-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .phase-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .phase-title {
+            font-size: 2.2em;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .phase-description {
+            font-size: 1.2em;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .instruction-box {
+            background: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 100%);
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .instruction-box h3 {
+            color: #5a67d8;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .instruction-box p, .instruction-box li {
+            color: #2d3748;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        .instruction-box ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .instruction-box li {
+            margin-bottom: 10px;
+        }
+
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .scenario-card {
+            border-radius: 15px;
+            padding: 30px;
+            color: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .scenario-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .scenario-card.blue {
+            background: linear-gradient(135deg, #667eea 0%, #4c51bf 100%);
+        }
+
+        .scenario-card.green {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+        }
+
+        .scenario-card.purple {
+            background: linear-gradient(135deg, #9f7aea 0%, #6b46c1 100%);
+        }
+
+        .scenario-card.yellow {
+            background: linear-gradient(135deg, #fbd38d 0%, #f6ad55 100%);
+        }
+
+        .scenario-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .scenario-card .scenario-title {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            font-weight: 600;
+            opacity: 0.95;
+        }
+
+        .scenario-card p {
+            line-height: 1.7;
+            font-size: 1.05em;
+            opacity: 0.95;
+        }
+
+        .coaching-tips {
+            background: linear-gradient(135deg, #fef5e7 0%, #fff7e6 100%);
+            border-left: 5px solid #f6ad55;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .coaching-tips h3 {
+            color: #c05621;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+        }
+
+        .coaching-tips h3:before {
+            content: "💡";
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .tip-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .tip-item strong {
+            color: #5a67d8;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .debrief-section {
+            background: linear-gradient(135deg, #e6fffa 0%, #e0f2fe 100%);
+            border-left: 5px solid #319795;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .debrief-section h3 {
+            color: #234e52;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .debrief-question {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .debrief-question strong {
+            color: #2c7a7b;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .debrief-question p {
+            color: #2d3748;
+            line-height: 1.6;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #cbd5e0;
+            color: #2d3748;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #a0aec0;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .phase-indicator {
+            text-align: center;
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fef5e7 0%, #fff7e6 100%);
+            border: 2px dashed #f6ad55;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .highlight-box strong {
+            color: #c05621;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .subtitle {
+                font-size: 1.1em;
+            }
+
+            .timer {
+                font-size: 1.4em;
+                padding: 12px 30px;
+            }
+
+            .scenario-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 40px 20px;
+            }
+
+            .phase-content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>🎙️ AI Podcast Creation Challenge</h1>
+            <p class="subtitle">Transform Enterprise Communication with AI-Powered Audio</p>
+            <div class="timer" id="timer">2:00</div>
+        </div>
+
+        <!-- Phase Content -->
+        <div class="phase-content" id="phaseContent">
+            <!-- Content will be injected here -->
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-buttons">
+            <button class="btn btn-secondary" id="prevBtn" onclick="previousPhase()">← Previous</button>
+            <div class="phase-indicator" id="phaseIndicator">Phase 1 of 4</div>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextPhase()">Next →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentPhase = 0;
+        let timerInterval;
+        let timeRemaining = 120;
+
+        const phases = [
+            {
+                title: "Phase 1: Instructions & Setup",
+                time: 120,
+                content: `
+                    <div class="phase-header">
+                        <h2 class="phase-title">Welcome to the Challenge!</h2>
+                        <p class="phase-description">Learn how AI voice dialogue can transform your enterprise communications</p>
+                    </div>
+
+                    <div class="instruction-box">
+                        <h3>The Scenario</h3>
+                        <p>You're working with a team of instructional designers and have been tasked with getting important news out enterprise-wide. An email would be the quickest way—but not the most engaging.</p>
+                        <p style="margin-top: 15px;">You don't have time to record and edit a full podcast, but you've recently learned that you can <strong>leverage AI voice-over dialogue to create an interactive podcast</strong> between two hosts discussing news.</p>
+                        <p style="margin-top: 15px;"><strong>Your scenario aligns with the color card on your table.</strong> Look for your team's colored card to identify which announcement you'll be working on.</p>
+                    </div>
+
+                    <div class="instruction-box">
+                        <h3>Your Task</h3>
+                        <ul>
+                            <li><strong>Podcast Length:</strong> 60-90 seconds</li>
+                            <li><strong>Format:</strong> Two-host dialogue discussing important company news</li>
+                            <li><strong>Script Format:</strong> Use exactly "Speaker 1:" and "Speaker 2:" (case sensitive)</li>
+                            <li><strong>Goal:</strong> Create engaging content that encourages team members to follow up for more information</li>
+                            <li><strong>AI Tools:</strong> Use an AI tool of your choice to generate the dialogue script and voice-over</li>
+                            <li><strong>Submission:</strong> Email your completed podcast script to <strong>kmcclure76@icloud.com</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="highlight-box">
+                        <strong>⏱️ You have 2 minutes to review these instructions</strong>
+                    </div>
+
+                    <div class="instruction-box">
+                        <h3>How This Activity Works</h3>
+                        <p><strong>Phase 1 (2 min):</strong> Review instructions and identify your colored scenario card</p>
+                        <p><strong>Phase 2 (3 min):</strong> Review your scenario and develop your podcast strategy</p>
+                        <p><strong>Phase 3 (5 min):</strong> Write your podcast script using AI</p>
+                        <p><strong>Phase 4:</strong> Group debrief and reflection (untimed)</p>
+                    </div>
+                `
+            },
+            {
+                title: "Phase 2: Scenario Review & Strategy",
+                time: 180,
+                content: `
+                    <div class="phase-header">
+                        <h2 class="phase-title">Review Your Scenario & Develop Strategy</h2>
+                        <p class="phase-description">Find your color-coded scenario card and plan your approach</p>
+                    </div>
+
+                    <div class="highlight-box">
+                        <strong>⏱️ You have 3 minutes to review your scenario and develop your strategy</strong>
+                    </div>
+
+                    <div class="scenario-grid">
+                        <div class="scenario-card blue">
+                            <h3>🔵 BLUE TEAM</h3>
+                            <div class="scenario-title">Company-Wide Pay Raises Announcement</div>
+                            <p><strong>The News:</strong> The company is rolling out a 5% cost-of-living adjustment and a new merit-based bonus structure starting next quarter.</p>
+                            <p style="margin-top: 15px;"><strong>Follow-Up Action:</strong> Team members should attend the upcoming town hall for details about the new compensation structure and eligibility criteria.</p>
+                        </div>
+
+                        <div class="scenario-card green">
+                            <h3>🟢 GREEN TEAM</h3>
+                            <div class="scenario-title">Strategic Acquisition Announcement</div>
+                            <p><strong>The News:</strong> The company has acquired TechInnovate Solutions, expanding our market presence and bringing 200 new team members into the organization.</p>
+                            <p style="margin-top: 15px;"><strong>Follow-Up Action:</strong> Team members should watch for integration updates and welcome messages in the collaboration platform over the next two weeks.</p>
+                        </div>
+
+                        <div class="scenario-card purple">
+                            <h3>🟣 PURPLE TEAM</h3>
+                            <div class="scenario-title">New Product Line Launch</div>
+                            <p><strong>The News:</strong> We're launching our AI-powered learning analytics suite—our biggest product innovation in five years, with early access for internal teams.</p>
+                            <p style="margin-top: 15px;"><strong>Follow-Up Action:</strong> Team members should sign up for the beta testing program by end of week and join the feedback sessions scheduled for next month.</p>
+                        </div>
+
+                        <div class="scenario-card yellow">
+                            <h3>🟡 YELLOW TEAM</h3>
+                            <div class="scenario-title">Sustainability Initiative Rollout</div>
+                            <p><strong>The News:</strong> The company is committing to carbon neutrality by 2026, including remote work incentives, green office redesigns, and an employee sustainability challenge.</p>
+                            <p style="margin-top: 15px;"><strong>Follow-Up Action:</strong> Team members should join the sustainability committee or pledge their participation in the green initiatives through the company intranet.</p>
+                        </div>
+                    </div>
+
+                    <div class="instruction-box">
+                        <h3>Strategy Questions to Consider</h3>
+                        <ul>
+                            <li>What tone will your two hosts use? (Excited? Professional? Conversational?)</li>
+                            <li>What are the 3 key points you MUST communicate in 60-90 seconds?</li>
+                            <li>How will you create curiosity that drives the follow-up action?</li>
+                            <li>What prompt will you give the AI to generate effective dialogue?</li>
+                            <li>How will you validate that the AI output meets your learning objectives?</li>
+                        </ul>
+                    </div>
+
+                    <div class="instruction-box">
+                        <h3>Planning Your AI Prompt</h3>
+                        <p>Your prompt to the AI tool should include:</p>
+                        <ul>
+                            <li>The specific news you're announcing</li>
+                            <li>The desired tone and energy level</li>
+                            <li>The length requirement (60-90 seconds)</li>
+                            <li><strong>The required format: "Speaker 1:" and "Speaker 2:" (case sensitive)</strong></li>
+                            <li>The call-to-action that must be included</li>
+                            <li>Any key talking points that cannot be missed</li>
+                        </ul>
+                    </div>
+
+                    <div class="coaching-tips">
+                        <h3>Coaching Tips: Creating Effective AI Podcast Dialogue</h3>
+                        
+                        <div class="tip-item">
+                            <strong>Position Yourself as the Expert</strong>
+                            Remember: You're using AI to execute YOUR vision. You decide the tone, key messages, and call-to-action. The AI generates the dialogue based on parameters YOU set.
+                        </div>
+
+                        <div class="tip-item">
+                            <strong>Use the Correct Script Format</strong>
+                            Your AI-generated dialogue must use exactly "Speaker 1:" and "Speaker 2:" (case sensitive). This format is required for proper voice-over generation. Each speaker line should be clear and conversational.
+                        </div>
+
+                        <div class="tip-item">
+                            <strong>Make It Conversational, Not Corporate</strong>
+                            Good podcast dialogue sounds natural. Use phrases like "Did you hear about..." and "What I think is really exciting is..." rather than formal announcements.
+                        </div>
+
+                        <div class="tip-item">
+                            <strong>Include a Clear Call-to-Action</strong>
+                            End with specific next steps: "Make sure to check your email for the link" or "Don't forget to sign up by Friday." This drives engagement beyond passive listening.
+                        </div>
+
+                        <div class="tip-item">
+                            <strong>Keep It Under 90 Seconds</strong>
+                            AI can generate endless content, but YOU determine what's pedagogically appropriate. Shorter is better for retention and engagement. Edit ruthlessly.
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Phase 3: Write Your Podcast Script",
+                time: 300,
+                content: `
+                    <div class="phase-header">
+                        <h2 class="phase-title">Write Your Podcast Script with AI</h2>
+                        <p class="phase-description">Use your AI tool of choice to create your 60-90 second podcast dialogue</p>
+                    </div>
+
+                    <div class="highlight-box">
+                        <strong>⏱️ You have 5 minutes to write your podcast script using AI</strong>
+                    </div>
+
+                    <div class="instruction-box">
+                        <h3>Script Writing Checklist</h3>
+                        <ul>
+                            <li>✅ Open your AI tool of choice (ChatGPT, Claude, Gemini, etc.)</li>
+                            <li>✅ Input your carefully crafted prompt with all key parameters</li>
+                            <li>✅ Review the AI-generated output for accuracy and tone</li>
+                            <li>✅ Verify the script uses "Speaker 1:" and "Speaker 2:" format (case sensitive)</li>
+                            <li>✅ Ensure the call-to-action is clear and specific</li>
+                            <li>✅ Check that the script is 60-90 seconds when read aloud</li>
+                            <li>✅ Edit as needed based on YOUR expert instructional design judgment</li>
+                        </ul>
+                    </div>
+
+                    <div class="instruction-box">
+                        <h3>Example Script Format</h3>
+                        <div style="background: white; padding: 20px; border-radius: 8px; margin-top: 15px; font-family: monospace; line-height: 1.8;">
+                            <strong>Speaker 1:</strong> Hey everyone, have you heard the exciting news about our new product launch?<br><br>
+                            <strong>Speaker 2:</strong> I have! This AI-powered learning analytics suite is going to be a game-changer. What I think is really exciting is that we get early access as internal teams.<br><br>
+                            <strong>Speaker 1:</strong> Exactly! And here's what you need to do—make sure to sign up for the beta testing program by the end of this week...<br><br>
+                            <strong>Speaker 2:</strong> Don't forget to join those feedback sessions next month too. This is our chance to shape the future of this product!
+                        </div>
+                    </div>
+
+                    <div class="instruction-box">
+                        <h3>📧 Submission Instructions</h3>
+                        <p><strong>When your script is complete, email it to: kmcclure76@icloud.com</strong></p>
+                        <p style="margin-top: 10px;">Include in your email:</p>
+                        <ul>
+                            <li>Your team color (Blue, Green, Purple, or Yellow)</li>
+                            <li>Your complete podcast script using Speaker 1: and Speaker 2: format</li>
+                            <li>Subject line: "[Your Color] Team - AI Podcast Script"</li>
+                        </ul>
+                    </div>
+
+                    <div class="coaching-tips">
+                        <h3>Coaching Tips: Maintaining Expert Control</h3>
+                        
+                        <div class="tip-item">
+                            <strong>You Set the Parameters, AI Executes</strong>
+                            Don't just ask AI to "create a podcast about pay raises." Give it specific constraints: length, tone, required information, and desired outcome. This is YOU applying instructional design principles.
+                        </div>
+
+                        <div class="tip-item">
+                            <strong>Validate Against Learning Objectives</strong>
+                            Once AI generates the dialogue, check it against your objectives. Does it communicate clearly? Is the call-to-action obvious? Would this drive behavior change? If not, revise your prompt.
+                        </div>
+
+                        <div class="tip-item">
+                            <strong>Iterate Based on YOUR Expertise</strong>
+                            The first AI output is a draft. Use your instructional design knowledge to identify what's missing, what's unclear, or what's ineffective. Then refine. This is where your value shines.
+                        </div>
+
+                        <div class="tip-item">
+                            <strong>Remember: You're the Architect</strong>
+                            AI is your construction crew, but you're the architect. You approve or reject work that doesn't meet your standards. Your expertise ensures quality even at speed.
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Phase 4: Group Debrief & Reflection",
+                time: null,
+                content: `
+                    <div class="phase-header">
+                        <h2 class="phase-title">Group Debrief: Leading with AI as Your Tool</h2>
+                        <p class="phase-description">Let's reflect together on positioning yourself as the expert</p>
+                    </div>
+
+                    <div class="highlight-box">
+                        <strong>📧 Don't forget to email your script to kmcclure76@icloud.com before we debrief!</strong>
+                    </div>
+
+                    <div class="debrief-section">
+                        <h3>💭 Discussion Questions (Facilitator-Led)</h3>
+
+                        <div class="debrief-question">
+                            <strong>1. How did this activity demonstrate AI as an execution tool rather than a decision-maker?</strong>
+                            <p>Consider: You determined the message, tone, length, and outcome. AI simply helped you create it faster. Your instructional design expertise drove every decision.</p>
+                        </div>
+
+                        <div class="debrief-question">
+                            <strong>2. What would you do differently if a stakeholder said "I already created this podcast with AI, just post it"?</strong>
+                            <p>Consider: How would you position yourself as the expert who validates effectiveness, not just a publisher of AI content?</p>
+                        </div>
+
+                        <div class="debrief-question">
+                            <strong>3. What's one phrase you could use with stakeholders to assert your authority when using AI tools?</strong>
+                            <p>Example: "AI is excellent for execution speed, but my role is ensuring this meets learning science standards and drives actual behavior change."</p>
+                        </div>
+
+                        <div class="debrief-question">
+                            <strong>4. How does this 60-90 second podcast approach demonstrate efficient speed-to-market while maintaining quality?</strong>
+                            <p>Consider: You're delivering faster than traditional methods, but YOU controlled quality through parameters, validation, and expert review.</p>
+                        </div>
+
+                        <div class="debrief-question">
+                            <strong>5. What challenges did you face in setting up the proper script format (Speaker 1: / Speaker 2:)?</strong>
+                            <p>Consider: Even technical requirements like formatting need your expert direction. AI follows YOUR specifications.</p>
+                        </div>
+                    </div>
+
+                    <div class="instruction-box">
+                        <h3>Key Takeaways</h3>
+                        <ul>
+                            <li>AI accelerates execution of YOUR expert vision</li>
+                            <li>You maintain authority by setting parameters and validating outputs</li>
+                            <li>Speed-to-market doesn't mean sacrificing instructional quality</li>
+                            <li>Your expertise is in knowing WHEN, HOW, and IF to use AI tools</li>
+                            <li>Confidence comes from your ability to lead the strategy, not just use the tool</li>
+                        </ul>
+                    </div>
+                `
+            }
+        ];
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updatePhase() {
+            const phase = phases[currentPhase];
+            document.getElementById('phaseContent').innerHTML = phase.content;
+            document.getElementById('phaseIndicator').textContent = `Phase ${currentPhase + 1} of ${phases.length}`;
+            
+            document.getElementById('prevBtn').disabled = currentPhase === 0;
+            document.getElementById('nextBtn').disabled = currentPhase === phases.length - 1;
+            
+            if (currentPhase === phases.length - 1) {
+                document.getElementById('nextBtn').textContent = 'Complete ✓';
+            } else {
+                document.getElementById('nextBtn').textContent = 'Next →';
+            }
+
+            clearInterval(timerInterval);
+            if (phase.time) {
+                timeRemaining = phase.time;
+                document.getElementById('timer').style.display = 'inline-block';
+                updateTimer();
+                startTimer();
+            } else {
+                document.getElementById('timer').style.display = 'none';
+            }
+
+            scrollToTop();
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimer();
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                }
+            }, 1000);
+        }
+
+        function updateTimer() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function nextPhase() {
+            if (currentPhase < phases.length - 1) {
+                currentPhase++;
+                updatePhase();
+            }
+        }
+
+        function previousPhase() {
+            if (currentPhase > 0) {
+                currentPhase--;
+                updatePhase();
+            }
+        }
+
+        updatePhase();
+    </script>
+</body>
+</html>
